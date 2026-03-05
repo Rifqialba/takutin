@@ -10,6 +10,7 @@ import { formatStoryDate } from "@/utils/date.utils";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import Navbar from "@/components/layout/Navbar";
 
 // Daftar path yang bukan username
 const RESERVED_PATHS = [
@@ -140,86 +141,7 @@ export default function ProfilePage() {
       className="min-h-screen bg-white dark:bg-gray-950 transition-colors duration-300"
     >
       {/* Navbar */}
-      <nav className="border-b border-gray-100 dark:border-gray-800 bg-white/80 dark:bg-gray-950/80 backdrop-blur-sm sticky top-0 z-50 transition-colors duration-300">
-        <div className="container-medium py-4 flex justify-between items-center">
-          <Link href="/" className="text-2xl font-bold text-gray-900 dark:text-white">
-            Takutin
-          </Link>
-
-          {/* Bagian Kanan Navbar */}
-          <div className="flex items-center gap-2">
-            {/* Theme Toggle - SELALU TAMPIL */}
-            <ThemeToggle />
-
-            {/* Tampilkan hanya setelah client siap */}
-            {isClient && (
-              <>
-                {/* KASUS 1: User BELUM login */}
-                {!currentUser && (
-                  <Link
-                    href="/login"
-                    className="text-sm bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-4 py-2 rounded-full hover:bg-gray-800 dark:hover:bg-gray-100 transition-all ml-2"
-                  >
-                    Follow
-                  </Link>
-                )}
-
-                {/* KASUS 2: User SUDAH login */}
-                {currentUser && (
-                  <>
-                    {/* SUBKASUS 2A: Ini profil SENDIRI */}
-                    {isOwnProfile ? (
-                      <div className="flex items-center gap-2">
-                        <Link
-                          href="/dashboard"
-                          className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white px-3 py-2 transition-colors"
-                        >
-                          Dashboard
-                        </Link>
-                        <Link
-                          href="/bookmarks"
-                          className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white px-3 py-2 transition-colors"
-                        >
-                          Favorit
-                        </Link>
-                        <Link
-                          href="/settings"
-                          className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white px-3 py-2 transition-colors"
-                        >
-                          Settings
-                        </Link>
-                        <button
-                          onClick={handleLogout}
-                          className="text-sm bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-full transition-colors ml-2"
-                        >
-                          Logout
-                        </button>
-                      </div>
-                    ) : (
-                      /* SUBKASUS 2B: Ini profil ORANG LAIN */
-                      <button
-                        onClick={handleFollowToggle}
-                        disabled={followStatusLoading || followUser.isPending || unfollowUser.isPending}
-                        className={`text-sm px-4 py-2 rounded-full transition-all ml-2 ${
-                          isFollowing
-                            ? "border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
-                            : "bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-800 dark:hover:bg-gray-100"
-                        }`}
-                      >
-                        {followUser.isPending || unfollowUser.isPending
-                          ? "Loading..."
-                          : isFollowing
-                            ? "Following"
-                            : "Follow"}
-                      </button>
-                    )}
-                  </>
-                )}
-              </>
-            )}
-          </div>
-        </div>
-      </nav>
+          <Navbar />
 
       {/* Profile Header - SISANYA TETAP SAMA */}
       <section className="border-b border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 transition-colors duration-300">
