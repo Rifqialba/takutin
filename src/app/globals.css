@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white text-gray-900 antialiased transition-colors duration-300 dark:bg-gray-950 dark:text-gray-100;
+  }
+
+  h1 {
+    @apply text-4xl font-bold tracking-tight;
+  }
+
+  h2 {
+    @apply text-2xl font-semibold;
+  }
+
+  h3 {
+    @apply text-xl font-medium;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+}
+
+@layer components {
+  .container-medium {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  button {
+    @apply text-gray-700 dark:text-gray-300;
+  }
+
+  .card-story {
+    @apply bg-white dark:bg-gray-900 rounded-lg border border-red-100 dark:border-gray-800 hover:border-gray-200 dark:hover:border-red-700 transition-all duration-300 p-4 sm:p-6;
+  }
+  /* Typography untuk konten cerita - PASTIKAN INI */
+  .story-content {
+    @apply font-serif text-lg leading-relaxed text-gray-800 dark:text-gray-200;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
+  }
+  /* TipTap Editor Typography */
+  .ProseMirror {
+    @apply font-serif text-lg leading-relaxed text-gray-800 dark:text-gray-200;
+    outline: none;
+    min-height: 300px;
+  }
+
+  .ProseMirror p {
+    @apply mb-6;
+  }
+
+  .ProseMirror h1 {
+    @apply text-3xl font-bold mt-8 mb-4 text-gray-900 dark:text-white;
+  }
+
+  .ProseMirror h2 {
+    @apply text-2xl font-bold mt-6 mb-3 text-gray-900 dark:text-white;
+  }
+
+  .ProseMirror h3 {
+    @apply text-xl font-semibold mt-4 mb-2 text-gray-900 dark:text-white;
+  }
+
+  .ProseMirror blockquote {
+    @apply border-l-4 border-gray-300 dark:border-gray-700 pl-4 italic my-6 text-gray-600 dark:text-gray-400;
+  }
+
+  .ProseMirror ul {
+    @apply list-disc pl-6 my-4;
+  }
+
+  .ProseMirror ol {
+    @apply list-decimal pl-6 my-4;
+  }
+
+  .ProseMirror li {
+    @apply mb-2;
+  }
+
+  .ProseMirror strong {
+    @apply font-bold text-gray-900 dark:text-white;
+  }
+
+  .ProseMirror em {
+    @apply italic;
+  }
+
+  .ProseMirror u {
+    text-decoration: underline;
+  }
+
+  .ProseMirror hr {
+    @apply my-8 border-gray-300 dark:border-gray-700;
+  }
+
+  .story-content p {
+    @apply mb-6;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  .story-content h1 {
+    @apply text-3xl font-bold mt-8 mb-4;
+    max-width: 100%;
+  }
+
+  .story-content h2 {
+    @apply text-2xl font-serif font-bold mt-12 mb-4;
+    max-width: 100%;
+  }
+
+  .story-content h3 {
+    @apply text-xl font-serif font-semibold mt-8 mb-3;
+    max-width: 100%;
+  }
+
+  .story-content blockquote {
+    @apply border-l-4 border-gray-300 dark:border-gray-700 pl-4 italic my-6 text-gray-600 dark:text-gray-400;
+    max-width: 100%;
+  }
+
+  .story-content pre {
+    @apply bg-gray-100 dark:bg-gray-800 p-4 rounded-lg overflow-x-auto my-6;
+    max-width: 100%;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  .story-content code {
+    @apply font-mono text-sm break-words;
+  }
+
+  .story-content ul,
+  .story-content ol {
+    @apply my-4 pl-6;
+    max-width: 100%;
+  }
+
+  .story-content li {
+    @apply mb-2 break-words;
+  }
+
+  .story-content a {
+    @apply text-blue-600 dark:text-blue-400 hover:underline break-words;
+  }
+}
+
+/* Dark mode transitions */
+* {
+  @apply transition-colors duration-200;
+}
